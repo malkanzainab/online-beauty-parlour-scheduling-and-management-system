@@ -17,6 +17,51 @@ if (!empty($_GET['branch']) && in_array($_GET['branch'], $available_branches, tr
     $selected_branch = $_GET['branch'];
 }
 
+// Handle package query param and map package details
+$package = '';
+$packageDetails = null;
+$selected_service = '';
+if (!empty($_GET['package'])) {
+    $pkg = $_GET['package'];
+    $packages = [
+        'Basic' => [
+            'price' => '₹11,000',
+            'benefits' => '25% Off (6 months) · Extra Value: ₹2,750',
+            'features' => ['Hair Services','Basic Facials','Massage']
+        ],
+        'Prime' => [
+            'price' => '₹21,000',
+            'benefits' => '30% Off (10 months) · Extra Value: ₹6,300',
+            'features' => ['Advanced Hair Care','Premium Facials','Full Body Massage','Styling Services']
+        ],
+        'Silver' => [
+            'price' => '₹42,000',
+            'benefits' => '35% Off (12 months) · Extra Value: ₹14,700',
+            'features' => ['All Prime Services','Spa Treatments','Bridal Makeup','Priority Booking']
+        ],
+        'Gold' => [
+            'price' => '₹75,000',
+            'benefits' => '40% Off (18 months) · Extra Value: ₹30,000',
+            'features' => ['All Silver Services','Luxury Treatments','Personal Consultant','VIP Access']
+        ],
+        'Platinum' => [
+            'price' => '₹1,00,000',
+            'benefits' => '45% Off (18 months) · Extra Value: ₹45,000',
+            'features' => ['All Gold Services','Exclusive Treatments','Home Service','Lifetime Benefits']
+        ],
+    ];
+
+    if (isset($packages[$pkg])) {
+        $package = $pkg;
+        $packageDetails = $packages[$pkg];
+        $selected_service = "Signature Package - " . $package;
+    }
+}
+
+if (!empty($_GET['service']) && empty($selected_service)) {
+    $selected_service = $_GET['service'];
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
     $name = $_POST['name']; // Matches HTML 'name' attribute
     $email = $_POST['email'];
@@ -25,6 +70,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
     $date = $_POST['date'];
     $branch = $_POST['branch'];
     $msg = $_POST['message'];
+    $postedPackage = isset($_POST['package']) ? $_POST['package'] : '';
+    if (!empty($postedPackage)) {
+        $msg = "Package: " . $postedPackage . "\n" . $msg;
+    }
 
     // Check if branch column exists, if not create it
     $columnCheck = $conn->query("SHOW COLUMNS FROM appointments LIKE 'branch'");
@@ -74,6 +123,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
             <?php endif; ?>
 
             <form action="" method="POST" class="appointment-form">
+                <?php if (!empty($packageDetails)): ?>
+                    <input type="hidden" name="package" value="<?php echo htmlspecialchars($package); ?>">
+                <?php endif; ?>
                 <input type="text" name="name" placeholder="Full Name" required>
                 
                 <div class="input-row">
@@ -86,17 +138,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
                 </div>
 
                 <select name="service" required>
-                    <option value="" disabled selected>Select Service</option>
-                    <option value="Professional Make-Up">Professional Make-Up</option>
-                    <option value="Hair Styling & Colour">Hair Styling & Colour</option>
-                    <option value="Hair cutting & Spa">Hair cutting & Spa</option>
-                    <option value="Facial">Facial</option>
-                    <option value="Waxing">Waxing</option>
-                    <option value="Manicure">Manicure</option>
-                    <option value="Padicure">Padicure</option>
-                    <option value="cosmetology">Cosmetology</option>
-                    <option value="Nail Artistry">Nail Artistry</option>
-                    </select>
+                    <option value="" disabled <?php echo empty($selected_service) ? 'selected' : ''; ?>>Select Service</option>
+                    <optgroup label="Signature Packages">
+                        <option value="Signature Package - Basic" <?php echo $selected_service === 'Signature Package - Basic' ? 'selected' : ''; ?>>Signature Package - Basic</option>
+                        <option value="Signature Package - Prime" <?php echo $selected_service === 'Signature Package - Prime' ? 'selected' : ''; ?>>Signature Package - Prime</option>
+                        <option value="Signature Package - Silver" <?php echo $selected_service === 'Signature Package - Silver' ? 'selected' : ''; ?>>Signature Package - Silver</option>
+                        <option value="Signature Package - Gold" <?php echo $selected_service === 'Signature Package - Gold' ? 'selected' : ''; ?>>Signature Package - Gold</option>
+                        <option value="Signature Package - Platinum" <?php echo $selected_service === 'Signature Package - Platinum' ? 'selected' : ''; ?>>Signature Package - Platinum</option>
+                    </optgroup>
+                    <optgroup label="Offers">
+                        <option value="Hair Treatment Package" <?php echo $selected_service === 'Hair Treatment Package' ? 'selected' : ''; ?>>Hair Treatment Package</option>
+                        <option value="Bridal Makeup" <?php echo $selected_service === 'Bridal Makeup' ? 'selected' : ''; ?>>Bridal Makeup</option>
+                        <option value="Facial & Skin Care" <?php echo $selected_service === 'Facial & Skin Care' ? 'selected' : ''; ?>>Facial & Skin Care</option>
+                        <option value="Party Makeup" <?php echo $selected_service === 'Party Makeup' ? 'selected' : ''; ?>>Party Makeup</option>
+                        <option value="Spa Combo" <?php echo $selected_service === 'Spa Combo' ? 'selected' : ''; ?>>Spa Combo</option>
+                        <option value="Hair Coloring" <?php echo $selected_service === 'Hair Coloring' ? 'selected' : ''; ?>>Hair Coloring</option>
+                        <option value="Loyalty Reward - First Visit" <?php echo $selected_service === 'Loyalty Reward - First Visit' ? 'selected' : ''; ?>>Loyalty Reward - First Visit</option>
+                        <option value="Loyalty Reward - 5 Visits" <?php echo $selected_service === 'Loyalty Reward - 5 Visits' ? 'selected' : ''; ?>>Loyalty Reward - 5 Visits</option>
+                        <option value="Loyalty Reward - VIP Member" <?php echo $selected_service === 'Loyalty Reward - VIP Member' ? 'selected' : ''; ?>>Loyalty Reward - VIP Member</option>
+                        <option value="Loyalty Reward - Birthday Special" <?php echo $selected_service === 'Loyalty Reward - Birthday Special' ? 'selected' : ''; ?>>Loyalty Reward - Birthday Special</option>
+                    </optgroup>
+                    <optgroup label="Services">
+                        <option value="Professional Make-Up" <?php echo $selected_service === 'Professional Make-Up' ? 'selected' : ''; ?>>Professional Make-Up</option>
+                        <option value="Hair Styling & Colour" <?php echo $selected_service === 'Hair Styling & Colour' ? 'selected' : ''; ?>>Hair Styling & Colour</option>
+                        <option value="Hair cutting & Spa" <?php echo $selected_service === 'Hair cutting & Spa' ? 'selected' : ''; ?>>Hair cutting & Spa</option>
+                        <option value="Facial" <?php echo $selected_service === 'Facial' ? 'selected' : ''; ?>>Facial</option>
+                        <option value="Waxing" <?php echo $selected_service === 'Waxing' ? 'selected' : ''; ?>>Waxing</option>
+                        <option value="Manicure" <?php echo $selected_service === 'Manicure' ? 'selected' : ''; ?>>Manicure</option>
+                        <option value="Padicure" <?php echo $selected_service === 'Padicure' ? 'selected' : ''; ?>>Padicure</option>
+                        <option value="cosmetology" <?php echo $selected_service === 'cosmetology' ? 'selected' : ''; ?>>Cosmetology</option>
+                        <option value="Nail Artistry" <?php echo $selected_service === 'Nail Artistry' ? 'selected' : ''; ?>>Nail Artistry</option>
+                    </optgroup>
+                </select>
                 
                 <select name="branch" required>
                     <option value="" disabled <?php echo empty($selected_branch) ? 'selected' : ''; ?>>Select Branch</option>

@@ -27,7 +27,7 @@
     </div>
 
     <div class="offers-grid">
-        <a href="appointment.php" class="offer-card offer-card-1">
+        <a href="appointment.php?service=Hair%20Treatment%20Package" class="offer-card offer-card-1">
             <div class="offer-badge">SAVE 30%</div>
             <div class="offer-icon"><i class="fas fa-cut"></i></div>
             <h3>Hair Treatment Package</h3>
@@ -37,7 +37,7 @@
             <button class="offer-btn">Book Now</button>
         </a>
 
-        <a href="appointment.php" class="offer-card offer-card-2">
+        <a href="appointment.php?service=Bridal%20Makeup" class="offer-card offer-card-2">
             <div class="offer-badge">SAVE 25%</div>
             <div class="offer-icon"><i class="fas fa-heart"></i></div>
             <h3>Bridal Makeup</h3>
@@ -47,7 +47,7 @@
             <button class="offer-btn">Book Now</button>
         </a>
 
-        <a href="appointment.php" class="offer-card offer-card-3">
+        <a href="appointment.php?service=Facial%20%26%20Skin%20Care" class="offer-card offer-card-3">
             <div class="offer-badge">SAVE 40%</div>
             <div class="offer-icon"><i class="fas fa-spa"></i></div>
             <h3>Facial & Skin Care</h3>
@@ -57,7 +57,7 @@
             <button class="offer-btn">Book Now</button>
         </a>
 
-        <a href="appointment.php" class="offer-card offer-card-4">
+        <a href="appointment.php?service=Party%20Makeup" class="offer-card offer-card-4">
             <div class="offer-badge">SAVE 35%</div>
             <div class="offer-icon"><i class="fas fa-magic"></i></div>
             <h3>Party Makeup</h3>
@@ -67,7 +67,7 @@
             <button class="offer-btn">Book Now</button>
         </a>
 
-        <a href="appointment.php" class="offer-card offer-card-5">
+        <a href="appointment.php?service=Spa%20Combo" class="offer-card offer-card-5">
             <div class="offer-badge">SAVE 20%</div>
             <div class="offer-icon"><i class="fas fa-hand-sparkles"></i></div>
             <h3>Spa Combo</h3>
@@ -77,7 +77,7 @@
             <button class="offer-btn">Book Now</button>
         </a>
 
-        <a href="appointment.php" class="offer-card offer-card-6">
+        <a href="appointment.php?service=Hair%20Coloring" class="offer-card offer-card-6">
             <div class="offer-badge">SAVE 33%</div>
             <div class="offer-icon"><i class="fas fa-brush"></i></div>
             <h3>Hair Coloring</h3>
@@ -97,25 +97,25 @@
     </div>
 
     <div class="loyalty-grid">
-        <a href="appointment.php" class="loyalty-card">
+        <a href="appointment.php?service=Loyalty%20Reward%20-%20First%20Visit" class="loyalty-card">
             <div class="loyalty-icon"><i class="fas fa-gift"></i></div>
             <h3>First Visit</h3>
             <p>Get <span class="highlight-text">₹500</span> off on any service</p>
         </a>
 
-        <a href="appointment.php" class="loyalty-card">
+        <a href="appointment.php?service=Loyalty%20Reward%20-%205%20Visits" class="loyalty-card">
             <div class="loyalty-icon"><i class="fas fa-star"></i></div>
             <h3>5 Visits</h3>
             <p>Earn <span class="highlight-text">₹2,000</span> in rewards</p>
         </a>
 
-        <a href="appointment.php" class="loyalty-card">
+        <a href="appointment.php?service=Loyalty%20Reward%20-%20VIP%20Member" class="loyalty-card">
             <div class="loyalty-icon"><i class="fas fa-crown"></i></div>
             <h3>VIP Member</h3>
             <p>Get <span class="highlight-text">20% off</span> on all services</p>
         </a>
 
-        <a href="appointment.php" class="loyalty-card">
+        <a href="appointment.php?service=Loyalty%20Reward%20-%20Birthday%20Special" class="loyalty-card">
             <div class="loyalty-icon"><i class="fas fa-birthday-cake"></i></div>
             <h3>Birthday Special</h3>
             <p>Extra <span class="highlight-text">15% off</span> on your birthday</p>
@@ -130,7 +130,7 @@
     </div>
 
     <div class="packages-grid">
-        <a href="checkout.php" class="package-card">
+        <a href="appointment.php?package=Basic" class="package-card">
             <div class="package-icon"><i class="fas fa-gem"></i></div>
             <h3>Basic</h3>
             <p class="pay-label">Pay</p>
@@ -150,7 +150,7 @@
             <button class="package-btn">Choose Plan</button>
         </a>
 
-        <a href="checkout.php" class="package-card">
+        <a href="appointment.php?package=Prime" class="package-card">
             <div class="package-icon"><i class="fas fa-certificate"></i></div>
             <h3>Prime</h3>
             <p class="pay-label">Pay</p>
@@ -171,7 +171,7 @@
             <button class="package-btn">Choose Plan</button>
         </a>
 
-        <a href="checkout.php" class="package-card package-card-featured">
+        <a href="appointment.php?package=Silver" class="package-card package-card-featured">
             <div class="package-badge">POPULAR</div>
             <div class="package-icon"><i class="fas fa-medal"></i></div>
             <h3>Silver</h3>
@@ -193,7 +193,7 @@
             <button class="package-btn package-btn-featured">Choose Plan</button>
         </a>
 
-        <a href="checkout.php" class="package-card">
+        <a href="appointment.php?package=Gold" class="package-card">
             <div class="package-icon"><i class="fas fa-trophy"></i></div>
             <h3>Gold</h3>
             <p class="pay-label">Pay</p>
@@ -214,7 +214,7 @@
             <button class="package-btn">Choose Plan</button>
         </a>
 
-        <a href="checkout.php" class="package-card">
+        <a href="appointment.php?package=Platinum" class="package-card">
             <div class="package-icon"><i class="fas fa-crown"></i></div>
             <h3>Platinum</h3>
             <p class="pay-label">Pay</p>
