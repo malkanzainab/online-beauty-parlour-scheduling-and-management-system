@@ -1,0 +1,2511 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: #ffffff;
+    color: #111;
+    line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+
+a{
+    text-decoration:none;
+    color:#000;
+}
+
+ul{
+    list-style:none;
+}
+
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+/* NAVIGATION */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #111;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #d63384;
+}
+
+/* BOOK BUTTON */
+.book-btn {
+    border: 1px solid #000;
+    padding: 10px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: #000;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* ================= MEGA MENU ================= */
+.mega-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%; /* Center it under the 'Shop' link */
+    transform: translateX(-50%); /* Keeps it centered */
+    width: auto; /* Allow it to shrink to the content size */
+    min-width: 800px; /* Adjust this based on your 4 columns */
+    background: #fff;
+    padding: 35px 40px;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+nav ul li:hover .mega-dropdown {
+    display: block;
+}
+
+.mega-box {
+    display: flex;
+    justify-content: space-between; /* Spreads columns across the width */
+    gap: 30px; /* Controlled gap instead of large fixed gaps */
+}
+
+/* Styling clickable headers in mega menu */
+.mega-column h4 a {
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0; /* Override default link margin */
+}
+
+.mega-column h4 a:hover {
+    color: #d63384; /* Signature pink hover */
+}
+
+/* Ensure the column expands if you add many items */
+.mega-column {
+    min-width: 180px;
+}
+
+.mega-column a {
+    display: block;
+    font-size: 13px;
+    color: #444;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.mega-column a:hover {
+    color: #000;
+}
+
+/* ================= HERO SECTION ================= */
+/* Update these sections in your style.css */
+
+.hero {
+    height: 100vh; /* Full screen */
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url("images/hair-salon.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif; /* Use a more elegant font */
+    font-size: clamp(40px, 8vw, 80px); /* Responsive typography */
+    line-height: 1.1;
+    text-transform: uppercase;
+    animation: fadeInDown 1.2s ease;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 15px 45px;
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.hero-btn:hover {
+    color: #000;
+    border-color: #fff;
+}
+
+.hero-btn::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: #fff;
+    transition: 0.4s;
+    z-index: -1;
+}
+
+.hero-btn:hover::before {
+    left: 0;
+}
+
+/* Luxury Card Hover */
+.card {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(214, 51, 132, 0.15); /* Soft pink glow */
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= MAIN SLIDER ================= */
+.main-slider {
+    position: relative;
+    height: 90vh;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.hero-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.1);
+    transition: transform 6s linear; /* Slow zoom effect */
+}
+
+.hero-slide.active .hero-image {
+    transform: scale(1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    z-index: 3;
+}
+
+.hero-content .subtitle {
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+/* Dots Styling */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: #fff;
+    transform: scale(1.2);
+}
+/* ================= BLOG SLIDER ================= */
+.blog-slider-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 300px; /* Fixed height for consistency */
+    overflow: hidden;
+}
+
+.blog-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    visibility: hidden;
+}
+
+.blog-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.blog-card {
+    text-align: center;
+    padding: 40px;
+    background: #fdfdfd;
+    border: 1px solid #eee;
+}
+
+.blog-date {
+    font-size: 12px;
+    color: #d63384; /* Matches your button color */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #111;
+    text-decoration: underline;
+}
+
+/* ================= INDULGE SECTION ================= */
+.indulge-section {
+    background-color: #f9f7f4; /* Sophisticated off-white background */
+    padding: 120px 0;
+    overflow: hidden;
+}
+
+.indulge-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 0 40px;
+}
+
+.indulge-text {
+    flex: 1;
+}
+
+.serif-title {
+    font-family: 'Playfair Display', serif; /* Elegant high-end font */
+    font-size: 52px;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+}
+
+.indulge-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+/* Juice Style Outline Button */
+.outline-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1px solid #1a1a1a;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: 0.4s ease;
+}
+
+.outline-btn:hover {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+/* Image Side with Decorative Elements */
+.indulge-image-wrapper {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.indulge-image {
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.indulge-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-accent {
+    position: absolute;
+    top: 40px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    background-color: #d63384; /* Your brand pink accent */
+    z-index: 0;
+    opacity: 0.1;
+}
+
+/* Reveal Animations */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: 1s ease-out;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: 1.2s ease-out;
+}
+
+.reveal-active {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+}
+
+/* ================= PALACE OF BEAUTY ================= */
+.palace-section {
+    padding: 100px 0;
+    background: #f9f7f4;
+    text-align: center;
+}
+
+.palace-header {
+    margin-bottom: 70px;
+}
+
+.palace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    max-width: 1300px;
+    margin: auto;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.palace-item {
+    padding: 20px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.palace-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    transition: transform 0.4s ease;
+}
+
+.palace-icon img {
+    width: 100%;
+    filter: grayscale(1); /* Keeps icons elegant and muted */
+    opacity: 0.7;
+}
+
+.palace-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.palace-item p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+}
+
+/* Unique Hover Effect */
+.palace-item:hover {
+    transform: translateY(-15px);
+}
+
+.palace-item:hover .palace-icon {
+    transform: scale(1.1) translateY(-5px);
+}
+
+.palace-item:hover .palace-icon img {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+/* Animation classes */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease-out;
+}
+
+.reveal-active {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* ================= VIDEO SHOWCASE SECTION ================= */
+.video-showcase-section {
+    background: linear-gradient(135deg, #f5f0eb 0%, #faf8f5 100%);
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.video-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.video-header {
+    margin-bottom: 50px;
+}
+
+.video-header .subtitle {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.video-header .serif-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #111;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.video-description {
+    font-size: 16px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.video-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: none;
+}
+
+/* Responsive Video */
+@media (max-width: 768px) {
+    .video-showcase-section {
+        padding: 60px 15px;
+    }
+    
+    .video-header .serif-title {
+        font-size: 36px;
+    }
+    
+    .video-wrapper iframe {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-wrapper iframe {
+        height: 250px;
+    }
+    
+    .video-header .serif-title {
+        font-size: 28px;
+    }
+}
+
+/* ================= OFFER BANNER ================= */
+.offer-banner {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #8B4F8B 0%, #C73866 100%);
+}
+
+.offer-banner-modern {
+    background: linear-gradient(135deg, #8B4F8B 0%, #C73866 100%) !important;
+}
+
+.contact-icon {
+    font-size: 72px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    animation: float-icon 3s ease-in-out infinite;
+}
+
+@keyframes float-icon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.offer-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.offer-content p {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+}
+
+.btn-appointment {
+    padding: 15px 40px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-radius: 50px;
+}
+
+.btn-appointment:hover {
+    background-color: #fff;
+    color: #C73866;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= TESTIMONIALS ================= */
+.testimonials-section {
+    background-color: #f9f7f4; /* Match global luxury background */
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.testimonials-subtitle {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.testimonials-slider {
+    max-width: 800px;
+    margin: 60px auto 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-card {
+    display: none; /* Hidden by default for slider */
+    animation: fadeEffect 1s;
+}
+
+.testimonial-card.active {
+    display: block;
+}
+
+.stars {
+    color: #ffb400; /* Gold stars */
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.review-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.client-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #1a1a1a;
+}
+
+/* Dots Navigation */
+.testimonial-dots {
+    margin-top: 40px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background-color: #d63384; /* Your brand pink accent */
+}
+
+@keyframes fadeEffect {
+    from {opacity: 0.4;}
+    to {opacity: 1;}
+}
+
+/* ================= SERVICE CARDS ================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ================= FORMS ================= */
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #d63384;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #000;
+}
+
+/* ================= FOOTER ================= */
+
+.main-footer {
+    background: #111;
+    color: #fff;
+}
+
+/* Footer container */
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;   /* more vertical space */
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Footer Columns */
+.footer-box {
+    flex: 1;
+}
+
+/* Headings */
+.footer-box h3 {
+    font-size: 20px;      /* ⬆ increased */
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
+}
+
+/* Text & Links */
+.footer-box p,
+.footer-box a {
+    font-size: 15px;      /* ⬆ increased */
+    color: #d0d0d0;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.footer-box a:hover {
+    color: #ffffff;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    text-align: center;
+    padding: 18px;        /* ⬆ bigger height */
+    font-size: 14px;      /* ⬆ increased */
+    color: #888;
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+/* ================= APPOINTMENT SECTION ================= */
+/* 1. Global Section Styling */
+.appointment-section {
+    padding: 100px 0;
+    background-color: #fcfaf8; /* Slightly warmer cream for luxury feel */
+}
+
+.appointment-container {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    background: #ffffff;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.04); /* Softer, more modern shadow */
+    border-radius: 8px; /* Slightly more rounded */
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out; /* Smooth entrance */
+}
+
+/* 2. Left Box: Cinematic Branding */
+.appointment-info-box {
+    flex: 1;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/makeup.jpg') center/cover;
+    color: #fff;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.appointment-info-box .subtitle {
+    display: block;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: #eecac5; /* Soft blush color */
+}
+
+.appointment-info-box .serif-title {
+    font-family: 'Playfair Display', serif; /* Elegant font for luxury */
+    color: #fff;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+/* 3. Right Box: Clean & Minimal Form */
+.appointment-form-box {
+    flex: 1.3;
+    padding: 70px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px; /* This creates the professional gap between fields */
+}
+/* This ensures both fields take up equal space in the row */
+.input-row .input-group {
+    flex: 1;
+}
+
+/* Ensure margins don't break the alignment */
+.input-group {
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 25px;
+    border: 1px solid #f0f0f0;
+    background: #fdfdfd;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Luxury Focus Effect */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #d63384;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.1);
+}
+
+/* 4. Signature Button Enhancement */
+.book-now-btn {
+    background-color: #d63384; 
+    color: white;
+    width: 100%;
+    padding: 20px;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 10px 20px rgba(214, 51, 132, 0.2);
+}
+
+.book-now-btn:hover {
+    background-color: #b0246a;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(214, 51, 132, 0.3);
+}
+
+/* 5. Success Message Styling */
+.success-msg {
+    background: #fdf2f7;
+    color: #d63384;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-left: 4px solid #d63384;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. Responsive Behavior */
+@media (max-width: 992px) {
+    .appointment-container { flex-direction: column; margin: 20px; }
+    .appointment-info-box { padding: 60px 40px; }
+    .appointment-form-box { padding: 40px 30px; }
+}
+
+@media (max-width: 768px) {
+    .input-row { flex-direction: column; gap: 0; }
+    .appointment-info-box .serif-title { font-size: 36px; }
+}
+
+/* ================= SERVICE PAGE ================= */
+.service-hero {
+    /* Set the height and centering */
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Text Color to pop against image */
+    color: #ffffff;
+}
+
+.service-hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.service-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.service-hero .container {
+    position: relative;
+    z-index: 3;
+}
+
+/* Update text colors inside hero to ensure visibility */
+.service-hero .serif-title {
+    color: #ffffff;
+    font-size: 56px;
+    margin-top: 10px;
+}
+
+.service-hero .subtitle {
+    color: #e0e0e0;
+    letter-spacing: 5px;
+}
+.service-hero .subtitle {
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+}
+
+.services-grid-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.service-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Service Card Design */
+.service-card {
+    background: #fff;
+    transition: 0.4s;
+    border: 1px solid #f1f1f1;
+}
+
+.service-img {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.8s ease;
+}
+
+.service-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.service-icon {
+    width: 60px !important;
+    height: auto !important;
+    filter: brightness(0) invert(1); /* Makes icons white */
+}
+
+.service-card:hover .service-img img {
+    transform: scale(1.1);
+}
+
+.service-card:hover .service-overlay {
+    opacity: 1;
+}
+
+/* Text Content */
+.service-info {
+    padding: 30px;
+    text-align: center;
+}
+
+.service-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.service-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #d63384; /* Signature Pink Accent */
+    text-decoration: none;
+    border-bottom: 1px solid #d63384;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.btn-text:hover {
+    color: #111;
+    border-color: #111;
+}
+
+/* ================= BENEFITS BANNER ================= */
+.benefits-banner {
+    position: relative;
+    height: 500px; /* Adjust height as needed */
+    background-image: url('images/voucher.png'); /* Use your voucher image here */
+    background-size: cover;
+    background-position: center;
+    margin: 60px 0;
+}
+
+.benefits-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Darkens the image for text clarity */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.white-text {
+    color: #ffffff !important;
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+.benefits-subtext {
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.btn-outline-white {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.4s;
+}
+
+.btn-outline-white:hover {
+    background: #ffffff;
+    color: #111;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .white-text { font-size: 32px; }
+    .benefits-banner { height: 400px; }
+}
+
+/* ================= PROMOTIONS SECTION ================= */
+.promotions-section {
+    padding: 100px 0;
+    background-color: #ffffff; /* Clean white background as per reference */
+}
+
+.promotions-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 80px; /* Generous spacing for a luxury feel */
+    padding: 0 40px;
+}
+
+/* Text Content Styling */
+.promotions-text {
+    flex: 1;
+}
+
+.promotions-text .serif-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.3;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.benefits-description p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+/* Image Styling */
+.promotions-image {
+    flex: 1;
+    text-align: right;
+}
+
+.promotions-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: auto;
+}
+
+/* Button style if you choose to include it */
+.btn-discover {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-discover:hover {
+    background: #111;
+    color: #fff;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 991px) {
+    .promotions-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    
+    .promotions-image img {
+        margin: auto;
+    }
+}
+
+/* ================= SIGNATURE PACKAGES ================= */
+.signature-packages {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8f4f1 0%, #faf8f6 100%);
+    text-align: center;
+}
+
+.signature-packages .section-header .serif-title {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.package-card {
+    background: #fff;
+    border: 2px solid #f0f0f0;
+    border-radius: 15px;
+    padding: 35px 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: inherit;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.2);
+    border-color: #d63384;
+}
+
+.package-card-featured {
+    background: linear-gradient(135deg, #fff5fa 0%, #ffe4f0 100%);
+    border: 2px solid #d63384;
+    transform: scale(1.05);
+}
+
+.package-card-featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.package-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.package-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.package-icon i {
+    color: #c9a690;
+}
+
+.package-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.pay-label {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+.package-details {
+    margin-bottom: 20px;
+}
+
+.package-details p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.benefit-section {
+    background: #f8f8f8;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.benefit-label {
+    font-size: 11px !important;
+    color: #888 !important;
+    margin: 0 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.package-details .highlight {
+    color: #d63384;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.features-list li {
+    font-size: 12px;
+    color: #666;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.features-list i {
+    color: #d63384;
+    font-size: 11px;
+}
+
+.package-btn {
+    background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.package-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+}
+
+.package-btn-featured {
+    background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%);
+    font-weight: 700;
+}
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 1200px) {
+    .packages-grid { grid-template-columns: repeat(4, 1fr); }
+    .package-card-featured { transform: scale(1.02); }
+}
+
+@media (max-width: 992px) {
+    .packages-grid { grid-template-columns: repeat(3, 1fr); }
+    .package-card-featured { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    .price { font-size: 32px; }
+}
+
+@media (max-width: 600px) {
+    .packages-grid { grid-template-columns: 1fr; }
+    .price { font-size: 28px; }
+    .package-card h3 { font-size: 20px; }
+}
+
+/* ================= LOCATE US HERO ================= */
+.locate-hero {
+    /* Set the height of the banner */
+    height: 350px;
+    
+    /* Background setup - you will add your image path here */
+    background-image: url('images/outside.jpg');
+   
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    /* This creates the dark tint seen in the reference images */
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.locate-hero .serif-title {
+    font-family: 'Playfair Display', serif; /* Matching luxury typography */
+    font-size: 32px;
+    color: #ffffff;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .locate-hero { height: 250px; }
+    .locate-hero .serif-title { font-size: 42px; }
+}
+/* ================= LOCATE US ================= */
+.locate-section {
+    padding: 100px 0;
+    background-color: #f9f7f4; /* Signature Cream Background */
+}
+
+.locate-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 0 20px;
+}
+
+.locate-info {
+    flex: 1;
+}
+
+.locate-info .subtitle {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.locate-info .serif-title {
+    font-size: 42px;
+    margin-bottom: 40px;
+    color: #1a1a1a;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.contact-item .icon {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #d63384; /* Signature Pink Accent */
+}
+
+.contact-item p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.locate-map {
+    flex: 1.5;
+    border: 1px solid #ddd;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .locate-container {
+        flex-direction: column;
+    }
+    .locate-info {
+        text-align: center;
+    }
+    .contact-item {
+        justify-content: center;
+        text-align: left;
+    }
+}
+
+/*-------------------- General About Styles -------------------------*/
+.about-hero {
+    background-color: #fdfaf7; /* Cream background from reference */
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.serif-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+}
+
+.brand-text {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Stats Styling */
+.stats-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 32px;
+    color: #d4a373; /* Gold/Bronze accent */
+}
+
+
+
+
+
+
+
+.book-now-btn {
+    background-color: #b0267c; /* Your signature pink */
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background-color: #8a1e62; /* Darker pink on hover */
+    transform: translateY(-2px);
+}
+
+
+/*--------------------------------SHOP--------------------*/
+.shop-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    gap: 50px;
+}
+
+/* Sidebar */
+.shop-sidebar { width: 250px; }
+.filter-header { font-weight: bold; font-size: 18px; margin-bottom: 20px; }
+
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.menu-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    font-weight: bold;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.submenu { display: none; padding: 10px 0; }
+.submenu a {
+    display: flex;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    padding: 8px 0;
+}
+.submenu a:hover { color: #ff69b4; }
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.item-card { text-align: center; }
+.img-container img { width: 100%; height: auto; transition: transform 0.3s; }
+.item-card:hover img { transform: scale(1.05); }
+
+.item-sub { font-size: 12px; color: #888; margin-top: 15px; }
+.item-name { font-size: 14px; margin: 5px 0; text-transform: uppercase; letter-spacing: 1px; }
+.item-price { font-weight: bold; margin-bottom: 15px; }
+
+.cart-btn-outline {
+    background: transparent;
+    border: 1px solid #000;
+    padding: 10px 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-btn-outline:hover {
+    background: #000;
+    color: #fff;
+}
+
+
+
+
+
+
+
+/* ================= FIXED SHOP LAYOUT ================= */
+.shop-page-wrapper {
+    display: flex;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 40px;
+    align-items: flex-start; /* Prevents sidebar from stretching */
+}
+
+/* Sidebar Styling */
+.filter-menu {
+    padding: 10px 0;
+}
+
+.main-category-btn {
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #111;
+    text-decoration: none;
+    display: block;
+    padding: 10px 0;
+    transition: 0.3s;
+}
+
+.main-category-btn:hover, .active-cat {
+    color: #ff66a1; /* Pink highlight */
+}
+
+.subcategory-list {
+    list-style: none;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.subcategory-list li a {
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+}
+
+.subcategory-list li a:hover, .active-link {
+    color: #000;
+    font-weight: 500;
+}
+/* Main Content & Amazon Grid */
+.main-content {
+    flex-grow: 1;
+}
+
+/* Container for the product grid */
+.amazon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    justify-items: center; /* Centers cards in the grid */
+}
+
+/* The individual product card */
+.amazon-card {
+    background: #fff;
+    padding: 20px;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers all child elements horizontally */
+    text-align: center; /* Centers text like the product name and price */
+    transition: transform 0.3s ease;
+}
+
+.amazon-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image container sizing */
+.img-box img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+/* Info container to handle spacing */
+.info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures text and buttons stay centered */
+    width: 100%;
+}
+
+.product-vol {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #333;
+    text-transform: uppercase; /* Matches the style in your image */
+}
+
+/* Price styling matching your image */
+.price-container {
+    font-size: 20px;
+    margin: 10px 0;
+    font-family: serif; /* Matches the currency symbol style */
+}
+
+
+
+
+/* --- Header Cart Icon --- */
+/* Container to hold Button and Cart together */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Space between button and bag */
+}
+
+/* Minimalist Cart Icon */
+.cart-link {
+    position: relative;
+    color: #000;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cart-link:hover {
+    color: #ff69b4; /* Pink hover matches your Skincare theme */
+}
+
+/* Cart Count Badge */
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #d63384;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+
+}
+
+
+/* ================= SHOPPING BAG (Fixes Overlap) ================= */
+.cart-wrapper {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #000;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.cart-table td {
+    padding: 30px 15px;
+    border-bottom: 1px solid #f4f4f4;
+    vertical-align: middle;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-item-info h3 {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.qty-input {
+    width: 50px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* ================= PAYMENT METHODS (Fixes Alignment) ================= */
+.payment-option {
+    display: flex;
+    align-items: center; /* Centers icon, text, and radio perfectly */
+    justify-content: space-between; /* Pushes content left and radio right */
+    padding: 20px 25px;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.payment-option:hover {
+    border-color: #ff69b4; /* Pink highlight on hover */
+}
+
+.payment-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.payment-details i {
+    font-size: 20px;
+    color: #333;
+    width: 25px;
+}
+
+.payment-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #ff69b4; /* Pink radio button */
+}
+
+/* ================= CHECKOUT BUTTONS ================= */
+.cart-summary {
+    text-align: right;
+    border-top: 1px solid #000;
+    padding-top: 30px;
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.checkout-btn {
+    background: #000;
+    color: #fff;
+    padding: 18px 60px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s;
+    text-decoration: none;
+}
+
+.checkout-btn:hover {
+    background: #333;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ================= OFFERS PAGE STYLES ================= */
+
+/* Offers Hero Banner */
+.offers-hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/offer-bg.jpg') center/cover no-repeat;
+    padding: 100px 20px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.offers-hero-overlay {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.offers-hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.offers-hero-subtext {
+    font-size: 18px;
+    color: #fff;
+    opacity: 0.95;
+}
+
+/* Special Offers Section */
+.special-offers-section {
+    padding: 60px 20px;
+    background-color: #fafafa;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header .serif-title {
+    font-size: 42px;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Offers Grid */
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.offer-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.offer-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(214, 51, 132, 0.15);
+    border-color: #d63384;
+}
+
+.offer-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.offer-icon {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.offer-icon i {
+    color: #c9a690;
+}
+
+.offer-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 15px 0;
+    color: #1a1a1a;
+}
+
+.original-price {
+    font-size: 14px;
+    color: #999;
+    margin: 10px 0 5px 0;
+}
+
+.offer-price {
+    font-size: 36px;
+    font-weight: 700;
+    color: #d63384;
+    margin: 10px 0;
+}
+
+.offer-details {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    margin: 15px 0 20px 0;
+}
+
+.offer-btn {
+    background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.offer-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+}
+
+/* Loyalty Offers Section */
+.loyalty-offers-section {
+    padding: 60px 20px;
+    background-color: #fff;
+}
+
+.loyalty-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.loyalty-card {
+    background: linear-gradient(135deg, #fff5fa 0%, #ffe4f0 100%);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid #f8d9e8;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.loyalty-card:hover {
+    transform: translateY(-5px);
+    border-color: #d63384;
+    box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+}
+
+.loyalty-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.loyalty-icon i {
+    color: #c9a690;
+}
+
+.loyalty-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 10px 0;
+    color: #1a1a1a;
+}
+
+.loyalty-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.highlight-text {
+    color: #d63384;
+    font-weight: 700;
+}
+
+/* Signature Packages (keeping existing) */
+.signature-packages {
+    padding: 60px 20px;
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .offers-grid { grid-template-columns: repeat(2, 1fr); }
+    .loyalty-grid { grid-template-columns: repeat(2, 1fr); }
+    .offers-hero-content h1 { font-size: 36px; }
+}
+
+@media (max-width: 576px) {
+    .offers-grid { grid-template-columns: 1fr; }
+    .loyalty-grid { grid-template-columns: 1fr; }
+    .offers-hero-content h1 { font-size: 28px; }
+    .offers-hero-subtext { font-size: 14px; }
+}
+/* ================= TRACK PAGE ================= */
+.track-hero-banner {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    text-align: center;
+}
+
+.track-hero-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.track-hero-subtext {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 1px;
+}
+
+.tracking-options-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f5f0eb 0%, #faf8f5 100%);
+}
+
+.tracking-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tracking-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 0 20px;
+}
+
+.tracking-option-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: #111;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.tracking-option-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d4a574 0%, #c89b6d 100%);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.tracking-option-card:hover::before {
+    transform: scaleX(1);
+}
+
+.tracking-option-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.tracking-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, #f5f0eb 0%, #e8dfd5 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    color: #c89b6d;
+    transition: all 0.4s ease;
+}
+
+.tracking-option-card:hover .tracking-icon {
+    background: linear-gradient(135deg, #c89b6d 0%, #d4a574 100%);
+    color: #fff;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.tracking-option-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #111;
+    font-weight: 700;
+}
+
+.tracking-option-card > p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.tracking-features {
+    margin: 30px 0;
+    background: #f9f7f4;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.tracking-features ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tracking-features ul li {
+    padding: 12px 0;
+    color: #555;
+    font-size: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(200, 155, 109, 0.1);
+}
+
+.tracking-features ul li:last-child {
+    border-bottom: none;
+}
+
+.tracking-features ul li i {
+    color: #c89b6d;
+    margin-right: 12px;
+    font-size: 16px;
+}
+
+.tracking-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.tracking-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.track-help-section {
+    background: #fff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.help-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.help-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.help-content p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tracking-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .track-hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .tracking-option-card {
+        padding: 30px 20px;
+    }
+}

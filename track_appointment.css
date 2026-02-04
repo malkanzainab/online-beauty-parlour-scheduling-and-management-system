@@ -1,0 +1,136 @@
+/* Track Appointment Page Styles */
+
+.track-hero {
+    background: #fdfaf7;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.track-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.track-hero p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.track-box {
+    background: #fff;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+.track-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.book-now-btn {
+    width: 100%;
+    padding: 15px;
+    background: #d63384;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background: #c12577;
+}
+
+.status-card {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #d63384;
+}
+
+.status-card h3 {
+    margin-bottom: 5px;
+    font-family: 'Playfair Display', serif;
+    color: #333;
+}
+
+.status-card p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}
+
+/* Status Steps Visual */
+.status-steps {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.step-dot {
+    height: 8px;
+    width: 30px;
+    background: #eee;
+    border-radius: 4px;
+}
+
+.step-dot.active {
+    background: #27ae60;
+}
+
+.view-details-link {
+    font-size: 11px;
+    text-decoration: underline;
+    color: #888;
+    transition: color 0.2s ease;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.view-details-link:hover {
+    color: #d63384;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .track-hero {
+        padding: 60px 15px;
+    }
+
+    .track-hero h1 {
+        font-size: 2rem;
+    }
+
+    .track-box {
+        margin: 20px 15px;
+        padding: 30px;
+    }
+
+    .status-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .status-steps {
+        justify-content: center;
+    }
+}
