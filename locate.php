@@ -36,7 +36,7 @@
 
         .branches-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 40px;
             margin-bottom: 60px;
         }
@@ -168,8 +168,13 @@
 <body>
 
 <section class="locate-hero">
-    <div class="hero-overlay">
-        <h1 class="serif-title white-text">Our Branches</h1>
+    <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+        <source src="videos/location.mp4" type="video/mp4">
+        <source src="videos/location.webm" type="video/webm">
+        Your browser does not support the video tag.
+    </video>
+    <div class="hero-overlay" style="background: rgba(0, 0, 0, 0.4); z-index: 1;">
+        <h1 class="serif-title white-text" style="position: relative; z-index: 2;">Our Branches</h1>
     </div>
 </section>
 

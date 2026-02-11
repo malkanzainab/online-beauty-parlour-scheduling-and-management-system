@@ -59,18 +59,33 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['qty'])) {
     header("Location: cart.php");
     exit();
 }
-
-include 'header.php';
 ?>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Blush & Bloom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    /* Reset header font to match other pages */
+    header nav ul li a {
+        font-family: inherit !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
     }
-
+    
+    header .logo {
+        font-family: inherit !important;
+        font-size: inherit !important;
+    }
+    
+    header .book-btn {
+        font-family: inherit !important;
+        font-size: inherit !important;
+    }
+    
     body {
         font-family: 'Poppins', sans-serif;
         background-color: #ffffff;
@@ -425,6 +440,10 @@ include 'header.php';
         }
     }
 </style>
+</head>
+<body>
+
+<?php include 'header.php'; ?>
 
 <div class="cart-wrapper">
     <!-- Cart Header -->
@@ -554,3 +573,5 @@ include 'header.php';
 </script>
 
 <?php include 'footer.php'; ?>
+</body>
+</html>

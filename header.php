@@ -3,8 +3,41 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start(); 
 }
 ?>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #eee !important;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.logo {
+    color: #000000 !important;
+}
+nav ul li a {
+    color: #111 !important;
+}
+nav ul li a:hover {
+    color: #d63384 !important;
+}
+.book-btn {
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    background: transparent !important;
+}
+.book-btn:hover {
+    background: #000 !important;
+    color: #fff !important;
+}
+.cart-link {
+    color: #000 !important;
+}
+.cart-link:hover {
+    color: #d63384 !important;
+}
+</style>
 
 <header class="header">
     <div class="header-container">

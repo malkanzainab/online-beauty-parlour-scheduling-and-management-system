@@ -68,23 +68,33 @@ const revealUp = () => {
 
 window.addEventListener('scroll', revealUp);
 
+// Testimonial Reviews Slider
 let reviewIndex = 0;
 const reviews = document.querySelectorAll('.testimonial-card');
-const dot = document.querySelectorAll('.dot');
+const reviewDots = document.querySelectorAll('.testimonial-dots .dot');
 
 function showReview(n) {
+    // Remove active from all
     reviews.forEach(r => r.classList.remove('active'));
-    dots.forEach(d => d.classList.remove('active'));
+    reviewDots.forEach(d => d.classList.remove('active'));
     
+    // Calculate index
     reviewIndex = (n + reviews.length) % reviews.length;
     
+    // Add active to current
     reviews[reviewIndex].classList.add('active');
-    dot[reviewIndex].classList.add('active');
+    if (reviewDots[reviewIndex]) {
+        reviewDots[reviewIndex].classList.add('active');
+    }
 }
 
 function currentReview(n) {
+    reviewIndex = n;
     showReview(n);
 }
+
+// Initialize first review
+showReview(0);
 
 // Auto-advance reviews every 5 seconds
 setInterval(() => {

@@ -98,6 +98,109 @@ if (isset($_POST['track'])) {
         </div>
     </div>
     <?php endforeach; ?>
+    
+    <script>
+    // Auto-refresh appointment status every 10 seconds
+    let refreshInterval;
+    let lastCheck = Date.now();
+    
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        const bgColor = type === 'success' ? '#27ae60' : '#d63384';
+        notification.style.cssText = `position: fixed; top: 100px; right: 20px; background: ${bgColor}; color: white; padding: 15px 25px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 9999; font-size: 14px; font-weight: 600;`;
+        notification.innerHTML = '<i class="fas fa-bell"></i> ' + message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transition = 'opacity 0.3s';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+    
+    function refreshStatus() {
+        <?php if(!empty($search_results)): ?>
+        // Show checking notification
+        const now = Date.now();
+        const timeSince = Math.floor((now - lastCheck) / 1000);
+        
+        // Reload the page to get fresh data
+        const currentUrl = window.location.href;
+        
+        fetch(currentUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'contact=<?php echo isset($_POST['contact']) ? urlencode($_POST['contact']) : ''; ?>&track=1'
+        })
+        .then(response => response.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const newCards = doc.querySelectorAll('.status-card');
+            const currentCards = document.querySelectorAll('.status-card');
+            
+            let hasChanges = false;
+            
+            newCards.forEach((newCard, index) => {
+                if (currentCards[index]) {
+                    const newStatus = newCard.querySelector('span[style*="text-transform"]');
+                    const oldStatus = currentCards[index].querySelector('span[style*="text-transform"]');
+                    
+                    if (newStatus && oldStatus && newStatus.textContent.trim() !== oldStatus.textContent.trim()) {
+                        currentCards[index].innerHTML = newCard.innerHTML;
+                        hasChanges = true;
+                    }
+                }
+            });
+            
+            if (hasChanges) {
+                showNotification('Appointment status has been updated!', 'success');
+                // Play a sound if available
+                try {
+                    const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBCyGzvLZiTUIGGS87OihUBELTKXh8bVkHAdYptvy05MnCSlnvOLrpVMRE01m3/DMey0GH3q84eOXRgsXXrPj67BVFApMoeDyvmwhBzmO1fPPgC4HJHnD79+SQgoYYrLs6qxWGAxLpuPxuGUZB1qo6fLUkjUJKWm95OqnVBETTWfg8c5+MgYgernx4ptNDhVbtOnwsmAZBE+j3fG7ciQFKn7F7dCQPwsWZLvk6qpZFgtPpuTw/w==');
+                    audio.play();
+                } catch(e) {}
+            }
+            
+            lastCheck = now;
+        })
+        .catch(error => {
+            console.log('Auto-refresh error:', error);
+        });
+        <?php endif; ?>
+    }
+    
+    // Show initial notification that auto-refresh is active
+    <?php if(!empty($search_results)): ?>
+    showNotification('Real-time tracking active! Updates every 10 seconds.', 'info');
+    
+    // Start auto-refresh
+    refreshInterval = setInterval(refreshStatus, 10000); // Refresh every 10 seconds
+    
+    // Add visual indicator
+    const indicator = document.createElement('div');
+    indicator.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: rgba(214, 51, 132, 0.95); color: white; padding: 10px 20px; border-radius: 25px; font-size: 13px; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-weight: 600;';
+    indicator.innerHTML = '<i class="fas fa-sync-alt" style="margin-right: 8px; animation: spin 2s linear infinite;"></i> Auto-updating...';
+    document.body.appendChild(indicator);
+    
+    // Add CSS animations
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Test notification on page load
+    setTimeout(() => {
+        showNotification('Checking for status updates...', 'info');
+    }, 5000);
+    <?php endif; ?>
+    </script>
 </section>
 <?php endif; ?>
 

@@ -71,9 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
     $branch = $_POST['branch'];
     $msg = $_POST['message'];
     $postedPackage = isset($_POST['package']) ? $_POST['package'] : '';
-    if (!empty($postedPackage)) {
-        $msg = "Package: " . $postedPackage . "\n" . $msg;
-    }
+    $offerPackage = isset($_POST['offer_package']) ? $_POST['offer_package'] : '';
 
     // Check if branch column exists, if not create it
     $columnCheck = $conn->query("SHOW COLUMNS FROM appointments LIKE 'branch'");
@@ -81,11 +79,81 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
         $conn->query("ALTER TABLE appointments ADD COLUMN branch VARCHAR(100) DEFAULT 'Downtown Branch' AFTER service");
     }
 
-    $stmt = $conn->prepare("INSERT INTO appointments (name, email, phone, service, branch, date, message) VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssss", $name, $email, $phone, $service, $branch, $date, $msg);
+    // Check if package column exists, if not create it
+    $packageColumnCheck = $conn->query("SHOW COLUMNS FROM appointments LIKE 'package'");
+    if ($packageColumnCheck && $packageColumnCheck->num_rows === 0) {
+        $conn->query("ALTER TABLE appointments ADD COLUMN package VARCHAR(255) DEFAULT NULL AFTER service");
+    }
+
+    // Determine which package to save
+    $packageToSave = '';
+    if (!empty($postedPackage)) {
+        $packageToSave = $postedPackage; // Signature Package (Basic, Prime, Silver, Gold, Platinum)
+    } elseif (!empty($offerPackage)) {
+        $packageToSave = $offerPackage; // Offer package from offers page
+    }
+
+    $stmt = $conn->prepare("INSERT INTO appointments (name, email, phone, service, package, branch, date, message) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssssss", $name, $email, $phone, $service, $packageToSave, $branch, $date, $msg);
 
     if ($stmt->execute()) {
-        $message = "Registration Successful! Check your Appointment Status Soon."; 
+        $appointment_id = $conn->insert_id;
+        
+        // Send confirmation email
+        $to = $email;
+        $subject = "Appointment Confirmation - Blush & Bloom";
+        $email_message = "
+        <html>
+        <head>
+            <style>
+                body { font-family: Arial, sans-serif; }
+                .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #d63384 0%, #e85fa0 100%); color: white; padding: 20px; text-align: center; }
+                .content { padding: 20px; background: #f9f9f9; }
+                .details { background: white; padding: 15px; margin: 10px 0; }
+                .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h1>BLUSH & BLOOM</h1>
+                    <p>Your Appointment is Confirmed!</p>
+                </div>
+                <div class='content'>
+                    <h2>Hello $name,</h2>
+                    <p>Thank you for booking with us! Your appointment has been received.</p>
+                    
+                    <div class='details'>
+                        <h3>Appointment Details:</h3>
+                        <p><strong>Appointment ID:</strong> #$appointment_id</p>
+                        <p><strong>Service:</strong> $service</p>
+                        " . (!empty($packageToSave) ? "<p><strong>Package:</strong> $packageToSave</p>" : "") . "
+                        <p><strong>Branch:</strong> $branch</p>
+                        <p><strong>Date:</strong> " . date('F j, Y', strtotime($date)) . "</p>
+                        <p><strong>Status:</strong> <span style='color: #f0ad4e;'>Pending Confirmation</span></p>
+                    </div>
+                    
+                    <p>Track your appointment status anytime: <a href='http://localhost/online-beauty-parlour-scheduling-and-management-system/track_appointment.php'>Track Here</a></p>
+                    
+                    <p>You will receive an email notification when your appointment is confirmed by our team.</p>
+                </div>
+                <div class='footer'>
+                    <p>Blush & Bloom | Rajkot, Gujarat</p>
+                    <p>+91 9876543210</p>
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+        
+        $headers = "MIME-Version: 1.0" . "\r\n";
+        $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+        $headers .= "From: Blush & Bloom <noreply@blushandbloom.com>" . "\r\n";
+        
+        @mail($to, $subject, $email_message, $headers);
+        
+        $message = "Registration Successful! Confirmation email sent to $email"; 
         $selected_branch = $branch;
     } else {
         $message = "Error: Could not save your booking.";
@@ -125,6 +193,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['book_now'])) {
             <form action="" method="POST" class="appointment-form">
                 <?php if (!empty($packageDetails)): ?>
                     <input type="hidden" name="package" value="<?php echo htmlspecialchars($package); ?>">
+                <?php endif; ?>
+                <?php if (!empty($_GET['offer'])): ?>
+                    <input type="hidden" name="offer_package" value="<?php echo htmlspecialchars($_GET['offer']); ?>">
                 <?php endif; ?>
                 <input type="text" name="name" placeholder="Full Name" required>
                 

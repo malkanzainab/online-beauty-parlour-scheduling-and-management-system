@@ -17,9 +17,89 @@ if (isset($_GET['id']) && isset($_GET['action'])) {
     }
 
     if ($new_status) {
+        // Get appointment details before updating
+        $getAppt = $conn->prepare("SELECT name, email, service, branch, date, package FROM appointments WHERE id = ?");
+        $getAppt->bind_param("i", $id);
+        $getAppt->execute();
+        $result = $getAppt->get_result();
+        $appt = $result->fetch_assoc();
+        
+        // Update status
         $stmt = $conn->prepare("UPDATE appointments SET status = ? WHERE id = ?");
         $stmt->bind_param("si", $new_status, $id);
         $stmt->execute();
+        
+        // Send email notification
+        if ($appt && $appt['email']) {
+            $to = $appt['email'];
+            $subject = "Appointment Status Update - Blush & Bloom";
+            
+            $status_color = '#f0ad4e';
+            $status_message = 'Your appointment is being reviewed';
+            
+            if ($new_status == 'Confirmed') {
+                $status_color = '#0275d8';
+                $status_message = 'Great news! Your appointment has been confirmed';
+            } elseif ($new_status == 'Completed') {
+                $status_color = '#27ae60';
+                $status_message = 'Thank you for visiting us!';
+            } elseif ($new_status == 'Cancelled') {
+                $status_color = '#d9534f';
+                $status_message = 'Your appointment has been cancelled';
+            }
+            
+            $email_message = "
+            <html>
+            <head>
+                <style>
+                    body { font-family: Arial, sans-serif; }
+                    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                    .header { background: linear-gradient(135deg, #d63384 0%, #e85fa0 100%); color: white; padding: 20px; text-align: center; }
+                    .content { padding: 20px; background: #f9f9f9; }
+                    .status-badge { background: $status_color; color: white; padding: 10px 20px; border-radius: 5px; display: inline-block; font-weight: bold; }
+                    .details { background: white; padding: 15px; margin: 10px 0; }
+                    .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+                </style>
+            </head>
+            <body>
+                <div class='container'>
+                    <div class='header'>
+                        <h1>BLUSH & BLOOM</h1>
+                        <p>Appointment Status Update</p>
+                    </div>
+                    <div class='content'>
+                        <h2>Hello " . $appt['name'] . ",</h2>
+                        <p>$status_message</p>
+                        
+                        <div class='status-badge'>$new_status</div>
+                        
+                        <div class='details'>
+                            <h3>Appointment Details:</h3>
+                            <p><strong>Appointment ID:</strong> #$id</p>
+                            <p><strong>Service:</strong> " . $appt['service'] . "</p>
+                            " . (!empty($appt['package']) ? "<p><strong>Package:</strong> " . $appt['package'] . "</p>" : "") . "
+                            <p><strong>Branch:</strong> " . $appt['branch'] . "</p>
+                            <p><strong>Date:</strong> " . date('F j, Y', strtotime($appt['date'])) . "</p>
+                        </div>
+                        
+                        <p>Track your appointment: <a href='http://localhost/online-beauty-parlour-scheduling-and-management-system/track_appointment.php'>Track Here</a></p>
+                    </div>
+                    <div class='footer'>
+                        <p>Blush & Bloom | Rajkot, Gujarat</p>
+                        <p>+91 9876543210</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+            ";
+            
+            $headers = "MIME-Version: 1.0" . "\r\n";
+            $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+            $headers .= "From: Blush & Bloom <noreply@blushandbloom.com>" . "\r\n";
+            
+            @mail($to, $subject, $email_message, $headers);
+        }
+        
         // Redirect back to this file
         header("Location: appointments.php?msg=updated");
         exit();
@@ -141,6 +221,7 @@ if (isset($_GET['delete'])) {
                             <th>DATE</th>
                             <th>CLIENT DETAILS</th>
                             <th>SERVICE</th>
+                            <th>PACKAGE/OFFER</th>
                             <th>BRANCH</th>
                             <th>STATUS</th>
                             <th>ACTIONS</th>
@@ -171,6 +252,18 @@ if (isset($_GET['delete'])) {
                                             style="font-size: 11px; color: #888;"><?php echo htmlspecialchars($row['phone']); ?></span>
                                     </td>
                                     <td><?php echo htmlspecialchars($row['service']); ?></td>
+                                    <td>
+                                        <span style="font-size: 12px; color: #555;">
+                                            <?php 
+                                                $package = $row['package'] ?? 'None';
+                                                if (!empty($package)) {
+                                                    echo htmlspecialchars($package);
+                                                } else {
+                                                    echo '<span style="color: #999;">-</span>';
+                                                }
+                                            ?>
+                                        </span>
+                                    </td>
                                     <td>
                                         <strong style="color: #d63384; font-size: 12px;">
                                             <?php echo htmlspecialchars($row['branch'] ?? 'Not Specified'); ?>

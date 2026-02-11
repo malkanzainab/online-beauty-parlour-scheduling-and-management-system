@@ -116,6 +116,23 @@ if (isset($_GET['added'])) {
                 location.href = 'shop.php?added=' + encodeURIComponent(pName);
             });
     }
+
+    // Product Search Functionality
+    document.getElementById('productSearch').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const productCards = document.querySelectorAll('.amazon-card');
+        
+        productCards.forEach(card => {
+            const productName = card.querySelector('.product-name').textContent.toLowerCase();
+            const productVolume = card.querySelector('.product-vol').textContent.toLowerCase();
+            
+            if (productName.includes(searchTerm) || productVolume.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
 </script>
 
 <?php include 'footer.php'; ?>
